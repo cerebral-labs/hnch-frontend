@@ -60,6 +60,7 @@
 .access-back{justify-self:center;background:none;border:0;padding:9px;color:#454545;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .modal-submit:disabled,.access-back:disabled{cursor:wait;opacity:.6}
 .access-dialog:not([aria-busy="true"]) #access-send-code:disabled{background:#d9d8d5;color:#555453;cursor:not-allowed;opacity:1}
+.email-error{margin:-4px 0 0;padding:0 2px;color:#a7212c;font-size:12px;line-height:1.4;text-align:left}
 .modal-status{font-size:12px;line-height:1.5;color:#666;text-align:center;margin:12px 0 0}
 .access-dialog button:focus-visible,.access-actions button:focus-visible{outline:2px solid #777;outline-offset:3px}
 @media(max-width:480px){.access-dialog{padding:35px 22px 24px}.dialog-heading h2{font-size:24px}.waitlist .early-access{width:min(100%,240px)}}
@@ -70,6 +71,7 @@
 .access-dialog::backdrop{background:rgba(24,23,21,.14);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .modal-input{background:rgba(255,255,255,.43);border:1px solid rgba(35,32,27,.09)}
 .modal-input:focus{background:rgba(255,255,255,.65);border-color:#999}
+.modal-input[aria-invalid="true"]{border-color:#a7212c}
 .modal-close:hover{background:rgba(255,255,255,.45)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.access-dialog{background:rgba(249,248,245,.95)}}
 </style></head><body><main class="stage" aria-label="HNCH waitlist"><button class="art crowd" type="button" aria-label="Walking pedestrians — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/crowd.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-top" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-top.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-bottom" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-bottom.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art newspaper" type="button" aria-label="Wall Street newspaper — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/newspaper.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art portrait" type="button" aria-label="Banknote engraving — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/portrait.webp" alt=""><canvas aria-hidden="true"></canvas></button><canvas id="picture-magnet" aria-hidden="true"></canvas><canvas id="ascii-flow" aria-hidden="true"></canvas><div class="logo"><img src="assets/frosted-access/wordmark.png" alt="HNCH"></div><section class="hero"><h1 aria-label="Turn your hunches into trades."><span class="headline-prefix">Turn your </span><span class="word-current" aria-hidden="true">hunches</span><span class="headline-suffix"> into trades.</span></h1><div class="waitlist access-actions"><button class="early-access" id="early-access" type="button">Get early access</button></div></section>
@@ -136,6 +138,7 @@
     <form id="access-email-form" class="access-form">
       <label class="sr" for="access-email">Email address</label>
       <input class="modal-input" id="access-email" type="email" required pattern=".+@.+\..+" placeholder="you@email.com" autocomplete="email">
+      <p class="email-error" id="access-email-error" hidden>Enter a valid email address.</p>
       <button class="modal-submit" id="access-send-code" type="submit" disabled>Send code</button>
     </form>
   </div>

@@ -11,6 +11,7 @@
   const methods = document.getElementById('access-methods');
   const emailForm = document.getElementById('access-email-form');
   const emailInput = document.getElementById('access-email');
+  const emailError = document.getElementById('access-email-error');
   const sendCodeButton = document.getElementById('access-send-code');
   const codeForm = document.getElementById('access-code-form');
   const codeInput = document.getElementById('access-code');
@@ -59,6 +60,17 @@
 
   function updateSendCode() {
     sendCodeButton.disabled = busy || !emailInput.validity.valid;
+  }
+
+  function showEmailError(visible) {
+    emailError.hidden = !visible;
+    if (visible) {
+      emailInput.setAttribute('aria-invalid', 'true');
+      emailInput.setAttribute('aria-describedby', emailError.id);
+    } else {
+      emailInput.removeAttribute('aria-invalid');
+      emailInput.removeAttribute('aria-describedby');
+    }
   }
 
   function setBusy(value) {
@@ -178,8 +190,14 @@
     if (error) throw error;
   }
 
-  emailInput.addEventListener('input', updateSendCode);
+  emailInput.addEventListener('input', () => {
+    updateSendCode();
+    if (!emailInput.value || emailInput.validity.valid) showEmailError(false);
+  });
   emailInput.addEventListener('change', updateSendCode);
+  emailInput.addEventListener('blur', () => {
+    showEmailError(Boolean(emailInput.value) && !emailInput.validity.valid);
+  });
   emailForm.addEventListener('submit', event => {
     event.preventDefault();
     if (!emailInput.validity.valid) return;
