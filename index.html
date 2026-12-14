@@ -52,8 +52,10 @@
 .modal-submit:hover{background:#333}.modal-submit:active{transform:scale(.99)}
 .access-dialog [hidden]{display:none}
 .access-providers,.access-form{display:grid;gap:10px}
-.access-providers .modal-submit{background:#fff9;color:#080808;border:1px solid #23201b1a}
+.access-providers .modal-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff9;color:#080808;border:1px solid #23201b1a}
 .access-providers .modal-submit:hover{background:#fff}
+.provider-icon{display:block;flex:none;width:20px;height:20px;object-fit:contain}
+.provider-icon--apple{filter:brightness(0)}
 .access-divider{margin:16px 0;text-align:center;font-size:13px;color:#555}
 .access-back{justify-self:center;background:none;border:0;padding:9px;color:#454545;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .modal-submit:disabled,.access-back:disabled{cursor:wait;opacity:.6}
@@ -120,8 +122,14 @@
   </div>
   <div id="access-methods">
     <div class="access-providers">
-      <button class="modal-submit" type="button" data-provider="google">Continue with Google</button>
-      <button class="modal-submit" type="button" data-provider="apple">Continue with Apple</button>
+      <button class="modal-submit" type="button" data-provider="google">
+        <img class="provider-icon" src="assets/sign-in-google.png" width="20" height="20" alt="">
+        Continue with Google
+      </button>
+      <button class="modal-submit" type="button" data-provider="apple">
+        <img class="provider-icon provider-icon--apple" src="assets/sign-in-apple.png" width="20" height="20" alt="">
+        Continue with Apple
+      </button>
     </div>
     <p class="access-divider">or continue with email</p>
     <form id="access-email-form" class="access-form">
