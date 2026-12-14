@@ -37,8 +37,12 @@
 /* HNCH access actions and modal */
 .waitlist.access-actions{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;padding:0;height:auto;min-height:0;gap:13px;box-shadow:none}
 .waitlist .early-access{width:min(100%,260px);min-height:54px;font-size:16px;font-weight:600;padding:14px 30px;letter-spacing:-.025em;background:#080808;color:#fff;box-shadow:0 3px 10px #0000000d}
-.access-actions .early-access-status{display:grid;place-items:center;margin:0;min-height:54px;padding:14px 30px;color:#080808;font-size:16px;font-weight:600;letter-spacing:-.025em;text-align:center}
-.access-actions [hidden]{display:none}
+.waitlist.access-actions .early-access-status{display:grid;justify-items:center;gap:3px;max-width:100%;min-height:54px;padding:11px 25px;border:1px solid #ffffffe0;border-radius:999px;background:linear-gradient(175deg,#ffffffc9,#ffffff42);box-shadow:0 5px 18px #28231919,inset 0 1px 1px #fffc,inset 0 -1px 2px #fff8;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);color:#080808;font:inherit;font-size:16px;font-weight:700;letter-spacing:-.025em;text-align:center;cursor:pointer}
+.waitlist.access-actions .early-access-status:hover{background:linear-gradient(175deg,#ffffffe6,#ffffff72)}
+.early-access-status .waitlist-handle{max-width:100%;color:#4d4943;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.waitlist-status-label{display:flex;align-items:center;gap:9px}
+.waitlist-status-label::before{content:"";width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.waitlist.access-actions [hidden]{display:none}
 .access-dialog{position:fixed;inset:0;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:36px 30px 30px;border:1px solid #dedcd7;border-radius:22px;background:#fcfbf9;color:#080808;font-family:inherit;box-shadow:0 20px 90px #17151122;outline:none}
 .access-dialog::backdrop{background:#17161442;backdrop-filter:blur(5px)}
 .access-dialog[open]{animation:dialog-in .30s cubic-bezier(.2,.8,.2,1) both}
@@ -61,8 +65,8 @@
 .access-divider{margin:16px 0;text-align:center;font-size:13px;color:#555}
 .access-back{justify-self:center;background:none;border:0;padding:9px;color:#454545;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .modal-submit:disabled,.access-back:disabled{cursor:wait;opacity:.6}
-.access-dialog:not([aria-busy="true"]) #access-send-code:disabled{background:#d9d8d5;color:#555453;cursor:not-allowed;opacity:1}
-.email-error{margin:-4px 0 0;padding:0 2px;color:#a7212c;font-size:12px;line-height:1.4;text-align:left}
+.access-dialog:not([aria-busy="true"]) :is(#access-send-code,#access-save-username):disabled{background:#d9d8d5;color:#555453;cursor:not-allowed;opacity:1}
+.field-error{margin:-4px 0 0;padding:0 2px;color:#a7212c;font-size:12px;line-height:1.4;text-align:left}
 .modal-status{font-size:12px;line-height:1.5;color:#666;text-align:center;margin:12px 0 0}
 .access-dialog button:focus-visible,.access-actions button:focus-visible{outline:2px solid #777;outline-offset:3px}
 @media(max-width:480px){.access-dialog{padding:35px 22px 24px}.dialog-heading h2{font-size:24px}.waitlist .early-access{width:min(100%,240px)}}
@@ -78,7 +82,10 @@
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.access-dialog{background:rgba(249,248,245,.95)}}
 </style></head><body><main class="stage" aria-label="HNCH waitlist"><button class="art crowd" type="button" aria-label="Walking pedestrians — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/crowd.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-top" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-top.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-bottom" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-bottom.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art newspaper" type="button" aria-label="Wall Street newspaper — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/newspaper.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art portrait" type="button" aria-label="Banknote engraving — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/portrait.webp" alt=""><canvas aria-hidden="true"></canvas></button><canvas id="picture-magnet" aria-hidden="true"></canvas><canvas id="ascii-flow" aria-hidden="true"></canvas><div class="logo"><img src="assets/frosted-access/wordmark.png" alt="HNCH"></div><section class="hero"><h1 aria-label="Turn your hunches into trades."><span class="headline-prefix">Turn your </span><span class="word-current" aria-hidden="true">hunches</span><span class="headline-suffix"> into trades.</span></h1><div class="waitlist access-actions">
   <button class="early-access" id="early-access" type="button" hidden>Get early access</button>
-  <p class="early-access-status" id="early-access-status" tabindex="-1" hidden>You’re on the waitlist</p>
+  <button class="early-access-status" id="early-access-status" type="button" aria-haspopup="dialog" hidden>
+    <span class="waitlist-status-label" id="waitlist-status-label">You’re on the waitlist</span>
+    <span class="waitlist-handle" id="waitlist-handle" hidden></span>
+  </button>
 </div></section>
 </main>
     <footer class="site-footer">
@@ -143,7 +150,7 @@
     <form id="access-email-form" class="access-form">
       <label class="sr" for="access-email">Email address</label>
       <input class="modal-input" id="access-email" type="email" required pattern=".+@.+\..+" placeholder="you@email.com" autocomplete="email">
-      <p class="email-error" id="access-email-error" hidden>Enter a valid email address.</p>
+      <p class="field-error" id="access-email-error" hidden>Enter a valid email address.</p>
       <button class="modal-submit" id="access-send-code" type="submit" disabled>Send code</button>
     </form>
   </div>
@@ -154,7 +161,13 @@
     <button class="access-back" id="access-resend" type="button">Resend code</button>
     <button class="access-back" id="access-change-email" type="button">Change email</button>
   </form>
-  <button class="modal-submit" id="access-retry" type="button" hidden>Retry joining</button>
+  <form id="access-username-form" class="access-form" hidden>
+    <label class="sr" for="access-username">Username</label>
+    <input class="modal-input" id="access-username" type="text" required maxlength="30" placeholder="Username" autocapitalize="none" autocomplete="username" spellcheck="false" aria-describedby="access-description">
+    <p class="field-error" id="access-username-error" role="status" hidden></p>
+    <button class="modal-submit" id="access-save-username" type="submit" disabled>Save username</button>
+  </form>
+  <button class="modal-submit" id="access-retry" type="button" hidden>Try again</button>
   <button class="modal-submit" id="access-done" type="button" hidden>Done</button>
   <p class="modal-status" role="status" hidden></p>
 </dialog>

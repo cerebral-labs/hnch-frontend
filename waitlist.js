@@ -8,6 +8,8 @@
   const dialog = document.getElementById('access-dialog');
   const trigger = document.getElementById('early-access');
   const homepageStatus = document.getElementById('early-access-status');
+  const waitlistTitle = document.getElementById('waitlist-status-label').textContent;
+  const waitlistHandle = document.getElementById('waitlist-handle');
   const title = document.getElementById('access-title');
   const description = document.getElementById('access-description');
   const methods = document.getElementById('access-methods');
@@ -17,6 +19,10 @@
   const sendCodeButton = document.getElementById('access-send-code');
   const codeForm = document.getElementById('access-code-form');
   const codeInput = document.getElementById('access-code');
+  const usernameForm = document.getElementById('access-username-form');
+  const usernameInput = document.getElementById('access-username');
+  const usernameError = document.getElementById('access-username-error');
+  const saveUsername = document.getElementById('access-save-username');
   const resend = document.getElementById('access-resend');
   const retry = document.getElementById('access-retry');
   const done = document.getElementById('access-done');
@@ -25,6 +31,7 @@
   const signInTitle = title.textContent;
   const signInDescription = description.textContent;
   let auth, email;
+  let account;
   let busy = false;
 
   function authClient() {
@@ -39,25 +46,31 @@
         },
       }).auth;
       auth.onAuthStateChange(event => {
-        if (event === 'SIGNED_OUT' && !homepageStatus.hidden) {
+        if (event === 'SIGNED_OUT') {
+          account = undefined;
           setJoined(false);
-          if (!done.hidden) showMethods();
+          if (!done.hidden || !usernameForm.hidden || !retry.hidden) showMethods();
         }
       });
     }
     return auth;
   }
 
-  function setJoined(joined) {
+  function setJoined(joined, username = '') {
     trigger.hidden = joined;
     homepageStatus.hidden = !joined;
+    waitlistHandle.textContent = username ? `@${username}` : '';
+    waitlistHandle.hidden = !username;
   }
 
-  function hasConfirmedEnrollment(userId) {
+  function confirmedUsername(userId) {
     try {
-      return Boolean(userId) && window.localStorage.getItem(WAITLIST_STORAGE) === userId;
+      const enrollment = JSON.parse(window.localStorage.getItem(WAITLIST_STORAGE));
+      if (userId && enrollment?.userId === userId && typeof enrollment.username === 'string') {
+        return enrollment.username;
+      }
     } catch {
-      return false;
+      // Earlier builds stored just the user ID. Read their username from the API.
     }
   }
 
@@ -76,7 +89,7 @@
     title.textContent = heading;
     description.textContent = detail;
     description.hidden = !detail;
-    for (const panel of [methods, codeForm, retry, done]) panel.hidden = panel !== visible;
+    for (const panel of [methods, codeForm, usernameForm, retry, done]) panel.hidden = panel !== visible;
     message();
   }
 
@@ -87,6 +100,22 @@
 
   function updateSendCode() {
     sendCodeButton.disabled = busy || !emailInput.validity.valid;
+  }
+
+  function validUsername(name) {
+    return name.length >= 4 && name.length <= 30 &&
+      /^\p{L}[\p{L}\p{M}\p{N}_]*$/u.test(name) && !name.endsWith('_');
+  }
+
+  function updateSaveUsername() {
+    saveUsername.disabled = busy || !validUsername(usernameInput.value.trim().toLowerCase());
+  }
+
+  function showUsernameError(text = '') {
+    usernameError.textContent = text;
+    usernameError.hidden = !text;
+    usernameInput.setAttribute('aria-invalid', String(Boolean(text)));
+    usernameInput.setAttribute('aria-describedby', text ? 'access-description access-username-error' : 'access-description');
   }
 
   function showEmailError(visible) {
@@ -103,9 +132,10 @@
   function setBusy(value) {
     busy = value;
     for (const control of dialog.querySelectorAll('button, input')) {
-      if (control !== sendCodeButton) control.disabled = value;
+      if (control !== sendCodeButton && control !== saveUsername) control.disabled = value;
     }
     updateSendCode();
+    updateSaveUsername();
     dialog.setAttribute('aria-busy', String(value));
   }
 
@@ -120,6 +150,7 @@
     } finally {
       setBusy(false);
       if (!codeForm.hidden && !status.hidden) codeInput.focus();
+      if (!usernameForm.hidden) usernameInput.focus();
       if (!retry.hidden) retry.focus();
       if (!done.hidden) done.focus();
     }
@@ -134,37 +165,55 @@
       ...options,
     });
     const result = await response.json();
-    if (!response.ok || result.code !== 0 || !result.data) throw new Error('Waitlist request failed');
+    if (!response.ok || result.code !== 0 || !result.data) {
+      throw Object.assign(new Error('Waitlist request failed'), { code: result.code || response.status });
+    }
     return result.data;
   }
 
-  async function finishEnrollment(session, showConfirmation = true) {
-    if (!session?.access_token) throw new Error('Missing access token');
-    if (showConfirmation) screen('Joining the waitlist…', 'Confirming your spot.', null);
+  function showConfirmation() {
+    screen(waitlistTitle, waitlistHandle.textContent, done);
+  }
+
+  function confirmEnrollment(user) {
+    try {
+      window.localStorage.setItem(WAITLIST_STORAGE, JSON.stringify({ userId: user.id, username: user.name }));
+    } catch {
+      // Supabase sessions can still be verified when browser storage is unavailable.
+    }
+    setJoined(true, user.name);
+    showConfirmation();
+  }
+
+  async function joinWaitlist(user, showDialogConfirmation) {
+    if (!user.joinedAt) {
+      if (showDialogConfirmation) screen('Joining the waitlist…', 'Confirming your spot.', null);
+      const result = await api('/api/v1/waitlist/join', {
+        headers: { Authorization: `Bearer ${user.token}` },
+      });
+      if (typeof result.joinedAt !== 'string') throw new Error('Missing enrollment');
+    }
+    if (account === user) confirmEnrollment(user);
+  }
+
+  async function finishEnrollment(session, showDialogConfirmation = true) {
+    if (showDialogConfirmation) screen('Signing in…', '', null);
     try {
       const login = await api('/api/v1/users/login', {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: session.access_token }),
       });
-      if (!login.user?.waitlistJoinedAt) {
-        if (typeof login.token !== 'string' || !login.token) throw new Error('Missing session');
-        const result = await api('/api/v1/waitlist/join', {
-          headers: { Authorization: `Bearer ${login.token}` },
-        });
-        if (typeof result.joinedAt !== 'string' || !result.joinedAt) throw new Error('Missing enrollment');
+      if (!login.token || !login.user || !session.user?.id) throw new Error('Missing account');
+      account = { id: session.user.id, token: login.token, name: login.user.name?.trim(), joinedAt: login.user.waitlistJoinedAt };
+      if (account.name) await joinWaitlist(account, showDialogConfirmation);
+      else {
+        setJoined(Boolean(account.joinedAt));
+        screen('Choose a username', 'Use 4–30 characters. Start with a letter and use letters, numbers, or underscores. End with a letter or number.', usernameForm);
+        showUsernameError();
       }
     } catch {
       screen('Signed in', 'We couldn’t confirm your spot yet. Please try again.', retry);
-      return;
     }
-
-    try {
-      if (session.user?.id) window.localStorage.setItem(WAITLIST_STORAGE, session.user.id);
-    } catch {
-      // Supabase sessions can still be verified when browser storage is unavailable.
-    }
-    setJoined(true);
-    if (showConfirmation) screen(homepageStatus.textContent, '', done);
   }
 
   function showDialog() {
@@ -173,10 +222,19 @@
   }
 
   trigger.addEventListener('click', () => {
-    if (retry.hidden && codeForm.hidden) {
+    if (retry.hidden && codeForm.hidden && usernameForm.hidden) {
       showMethods();
     }
     showDialog();
+    if (!usernameForm.hidden) usernameInput.focus();
+  });
+
+  homepageStatus.addEventListener('click', () => {
+    if (usernameForm.hidden && retry.hidden) showConfirmation();
+    showDialog();
+    if (!usernameForm.hidden) usernameInput.focus();
+    else if (!retry.hidden) retry.focus();
+    else done.focus();
   });
 
   close.addEventListener('click', () => dialog.close());
@@ -263,6 +321,51 @@
     }, 'Couldn’t verify that code. Try again or request a new one.');
   });
 
+  usernameInput.addEventListener('input', () => {
+    showUsernameError();
+    updateSaveUsername();
+  });
+
+  usernameForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = usernameInput.value.trim().toLowerCase();
+    const user = account;
+    if (!user || !validUsername(name)) return;
+    run(async () => {
+      const options = {
+        headers: { Authorization: `Bearer ${user.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      };
+      try {
+        const availability = await api('/api/v1/users/name/exist', options);
+        if (availability.exist) {
+          showUsernameError('That username is taken. Try another one.');
+          return;
+        }
+        const result = await api('/api/v1/users/name', options);
+        if (result.exist !== false) throw new Error('Missing username confirmation');
+      } catch (error) {
+        if (account !== user) return;
+        if (error.code === 409) {
+          showUsernameError('That username is taken. Try another one.');
+          return;
+        }
+        if (error.code === 401) {
+          screen('You’re signed in', 'Reconnect to save your username.', retry);
+          return;
+        }
+        throw error;
+      }
+      if (account !== user) return;
+      user.name = name;
+      try {
+        await joinWaitlist(user, true);
+      } catch {
+        screen('Username saved', 'We couldn’t confirm your waitlist spot yet. Please try again.', retry);
+      }
+    }, 'Couldn’t save your username. Please try again.');
+  });
+
   retry.addEventListener('click', () => {
     run(async () => {
       const session = await currentSession();
@@ -279,7 +382,8 @@
     try {
       const session = await currentSession();
       if (!session) return;
-      if (hasConfirmedEnrollment(session.user?.id)) setJoined(true);
+      const username = confirmedUsername(session.user?.id);
+      if (username) setJoined(true, username);
       else await finishEnrollment(session, false);
     } catch {
       // An unavailable or expired session leaves early access available.
@@ -290,8 +394,15 @@
     if (event.key !== WAITLIST_STORAGE && event.key !== AUTH_STORAGE && event.key !== null) return;
     try {
       const session = await currentSession();
-      setJoined(hasConfirmedEnrollment(session?.user?.id));
-      if (homepageStatus.hidden && !done.hidden) showMethods();
+      const username = confirmedUsername(session?.user?.id);
+      if (username) {
+        setJoined(true, username);
+        if (dialog.open && !busy) showConfirmation();
+      } else if (!session || account?.id !== session.user?.id) {
+        account = undefined;
+        setJoined(false);
+        if (!done.hidden || !usernameForm.hidden || !retry.hidden) showMethods();
+      }
     } catch {
       setJoined(false);
     }
@@ -318,7 +429,7 @@
         if (error) throw error;
         await finishEnrollment(data.session);
       }, '');
-      if (homepageStatus.hidden && retry.hidden) {
+      if (homepageStatus.hidden && retry.hidden && usernameForm.hidden) {
         showMethods();
         message('Couldn’t finish sign-in. Try again or continue with email.');
       }
