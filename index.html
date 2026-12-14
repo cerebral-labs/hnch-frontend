@@ -59,6 +59,7 @@
 .access-divider{margin:16px 0;text-align:center;font-size:13px;color:#555}
 .access-back{justify-self:center;background:none;border:0;padding:9px;color:#454545;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .modal-submit:disabled,.access-back:disabled{cursor:wait;opacity:.6}
+.access-dialog:not([aria-busy="true"]) #access-send-code:disabled{background:#d9d8d5;color:#555453;cursor:not-allowed;opacity:1}
 .modal-status{font-size:12px;line-height:1.5;color:#666;text-align:center;margin:12px 0 0}
 .access-dialog button:focus-visible,.access-actions button:focus-visible{outline:2px solid #777;outline-offset:3px}
 @media(max-width:480px){.access-dialog{padding:35px 22px 24px}.dialog-heading h2{font-size:24px}.waitlist .early-access{width:min(100%,240px)}}
@@ -134,8 +135,8 @@
     <p class="access-divider">or continue with email</p>
     <form id="access-email-form" class="access-form">
       <label class="sr" for="access-email">Email address</label>
-      <input class="modal-input" id="access-email" type="email" required placeholder="you@email.com" autocomplete="email">
-      <button class="modal-submit" type="submit">Send code</button>
+      <input class="modal-input" id="access-email" type="email" required pattern=".+@.+\..+" placeholder="you@email.com" autocomplete="email">
+      <button class="modal-submit" id="access-send-code" type="submit" disabled>Send code</button>
     </form>
   </div>
   <form id="access-code-form" class="access-form" hidden>

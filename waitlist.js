@@ -11,6 +11,7 @@
   const methods = document.getElementById('access-methods');
   const emailForm = document.getElementById('access-email-form');
   const emailInput = document.getElementById('access-email');
+  const sendCodeButton = document.getElementById('access-send-code');
   const codeForm = document.getElementById('access-code-form');
   const codeInput = document.getElementById('access-code');
   const resend = document.getElementById('access-resend');
@@ -53,11 +54,19 @@
 
   function showMethods() {
     screen(signInTitle, signInDescription, methods);
+    updateSendCode();
+  }
+
+  function updateSendCode() {
+    sendCodeButton.disabled = busy || !emailInput.validity.valid;
   }
 
   function setBusy(value) {
     busy = value;
-    for (const control of dialog.querySelectorAll('button, input')) control.disabled = value;
+    for (const control of dialog.querySelectorAll('button, input')) {
+      if (control !== sendCodeButton) control.disabled = value;
+    }
+    updateSendCode();
     dialog.setAttribute('aria-busy', String(value));
   }
 
@@ -169,8 +178,11 @@
     if (error) throw error;
   }
 
+  emailInput.addEventListener('input', updateSendCode);
+  emailInput.addEventListener('change', updateSendCode);
   emailForm.addEventListener('submit', event => {
     event.preventDefault();
+    if (!emailInput.validity.valid) return;
     const address = emailInput.value.trim();
     run(async () => {
       await sendCode(address);
