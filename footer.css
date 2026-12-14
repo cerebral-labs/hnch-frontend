@@ -83,7 +83,8 @@
     opacity 160ms ease;
 }
 
-.footer-group a:hover {
+.footer-group a:hover,
+.footer-group a[aria-current="page"] {
   color: #fff;
 }
 

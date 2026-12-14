@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#91c9f7">
+  <meta name="theme-color" content="#f5f3ef">
   <title>Terms of Service — HNCH</title>
   <meta name="description" content="Terms governing your use of the HNCH app, website and related services.">
   <link rel="canonical" href="https://hnchapp.com/terms-of-service/">
@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/legal.css?v=20261010-policies">
+  <link rel="stylesheet" href="/legal.css?v=frosted-access">
+  <link rel="stylesheet" href="/footer.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -188,14 +189,42 @@
       </article>
     </div>
   </main>
-  <footer class="footer">
-    <div class="footer-inner">
-      <p>© 2026 Cerebral Labs, Inc.</p>
-      <nav aria-label="Footer">
-        <a href="/terms-of-service/" aria-current="page">Terms of Service</a>
-        <a href="/privacy/">Privacy Policy</a>
+  <footer class="site-footer">
+      <div class="site-footer__inner">
+      <a class="site-footer__brand" href="/" aria-label="HNCH home">
+        <img
+          src="/assets/hnch-wordmark-white.svg"
+          width="888"
+          height="181"
+          alt="HNCH"
+        />
+      </a>
+
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <section class="footer-group footer-group--company">
+          <h2>Company</h2>
+          <a href="/terms-of-service/" aria-current="page">Terms of Service</a>
+          <a href="/privacy/">Privacy Policy</a>
+        </section>
+
+        <section class="footer-group">
+          <h2>Socials</h2>
+          <a href="https://www.linkedin.com/company/pingaiapp" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a href="https://x.com/blitzo" target="_blank" rel="noopener noreferrer">
+            X (Twitter)
+          </a>
+        </section>
+
+        <section class="footer-group">
+          <h2>Help</h2>
+          <a href="mailto:support@cerebrallabs.xyz">Support Email</a>
+        </section>
       </nav>
-    </div>
-  </footer>
+
+      <p class="site-footer__copyright">© 2026 by Cerebral Labs, Inc.</p>
+      </div>
+    </footer>
 </body>
 </html>

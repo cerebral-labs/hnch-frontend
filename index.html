@@ -1,87 +1,72 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#91c9f7" />
-    <meta
-      name="description"
-      content="Never miss out on what matters. Download HNCH for iOS."
-    />
-    <title>HNCH — Never miss out</title>
-    <link rel="icon" type="image/png" href="/assets/hnch-icon.png" />
-    <link rel="apple-touch-icon" href="/assets/hnch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=20260929-restore-footer" />
-    <script src="script.js?v=20260929-restore-footer" defer></script>
-    <script src="campaign.js?v=20261115-app-store-clicks" defer></script>
-  </head>
-  <body>
-    <main class="landing" data-node-id="1:20733">
-      <img
-        class="landing__sky"
-        src="assets/sky.png"
-        alt=""
-        aria-hidden="true"
-      />
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HNCH — Turn your ideas into trades.</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/assets/hnch-icon.png">
+<link rel="apple-touch-icon" href="/assets/hnch-icon.png">
+<link rel="stylesheet" href="footer.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Manrope,Arial,sans-serif;color:#080808}body{background:#f5f3ef} .stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;background:#f5f3ef url("assets/frosted-access/paper.webp") center/cover no-repeat} .art{position:absolute;display:block;padding:0;border:0;background:none;cursor:crosshair;overflow:hidden;opacity:0;animation:arrive .50s cubic-bezier(.22,.7,.2,1) var(--delay) forwards; -webkit-tap-highlight-color:transparent} .art img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:opacity .27s ease} .art canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .27s ease;pointer-events:none} .art.active img{opacity:0}.art.active canvas{opacity:1}.art:focus-visible{outline:1px dashed #555;outline-offset:5px} .crowd{left:5.6%;top:12.1%;width:27.5%;aspect-ratio:790/350;--delay:.08s;z-index:2}.sketch-top{left:52%;top:9%;width:41.6%;aspect-ratio:1202/832;--delay:.28s;mix-blend-mode:multiply}.sketch-bottom{left:3.1%;top:70%;width:34.6%;aspect-ratio:499/246;--delay:.48s;mix-blend-mode:multiply}.sketch-top img,.sketch-bottom img{opacity:.46}.sketch-top.active img,.sketch-bottom.active img{opacity:0}.newspaper{left:15.7%;top:62.8%;width:12.6%;aspect-ratio:181/180;--delay:.68s;z-index:2}.portrait{right:6.7%;top:60.8%;width:11.4%;aspect-ratio:328/556;--delay:.88s;z-index:2}.logo{position:absolute;top:3.65%;left:50%;transform:translateX(-50%);width:clamp(62px,5.1vw,84px);opacity:0;animation:fade .65s 2.40s forwards;z-index:4}.logo img{display:block;width:100%}.hero{position:absolute;z-index:4;left:50%;top:45.5%;transform:translate(-50%,-50%);width:min(43.5%,690px);text-align:center;opacity:0;animation:fade .7s 2.68s forwards}.hero h1{font-weight:500;letter-spacing:-.035em;font-size:clamp(24px,2.24vw,38px);line-height:1.3;margin:0 0 18px}.waitlist{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:9px 10px 9px 17px;min-height:54px;height:clamp(54px,4.35vw,66px)}.waitlist:focus-within{box-shadow:0 0 0 1px #1113}.waitlist input{min-width:0;flex:1;background:transparent;border:0;outline:none;font:inherit;font-size:clamp(13px,1.14vw,17px)}.waitlist input::placeholder{color:#aaa}.waitlist button{border:0;border-radius:999px;background:#080808;color:white;padding:10px 17px;font:inherit;font-size:clamp(14px,calc(1.11vw + 2px),18px);white-space:nowrap;cursor:pointer;transition:background .2s,transform .2s}.waitlist button:hover{background:#333}.waitlist button:active{transform:scale(.97)}.status{position:absolute;top:100%;width:100%;font-size:12px;color:#555}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}@keyframes arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{to{opacity:1}}
+@media(max-aspect-ratio: 6/5){.crowd{left:5%;top:13%;width:43%}.sketch-top{left:49%;top:13%;width:57%}.sketch-bottom{left:-3%;top:75%;width:58%}.newspaper{left:13%;top:69%;width:26%}.portrait{right:8%;top:69%;width:22%}.hero{width:min(88%,560px);top:48%}.hero h1{font-size:clamp(24px,4.3vw,34px)}.logo{top:4%}}
+@media(max-height:560px) and (min-aspect-ratio:6/5){.portrait{top:58%;width:9%}.newspaper{top:65%;width:10%}.sketch-bottom{top:73%;width:27%}.sketch-top{width:35%;left:57%}.crowd{width:23%}.hero h1{font-size:24px;margin-bottom:12px}.waitlist{height:48px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){.art,.logo,.hero{animation:none;opacity:1}.art img,.art canvas{transition:none}}
 
-      <div class="cloud-field" aria-hidden="true">
-        <img
-          class="floating-cloud floating-cloud--far"
-          src="assets/cloud-realistic.png"
-          alt=""
-          draggable="false"
-        />
-        <img
-          class="floating-cloud floating-cloud--middle"
-          src="assets/cloud-realistic.png"
-          alt=""
-          draggable="false"
-        />
-        <img
-          class="floating-cloud floating-cloud--near"
-          src="assets/cloud-realistic.png"
-          alt=""
-          draggable="false"
-        />
-      </div>
+.hero h1{display:block;text-align:center;white-space:nowrap}.word-current{display:inline;white-space:nowrap}.word-current.decoding{color:#555}.hero h1{font-size:clamp(21px,2.24vw,38px)}
+@media(max-aspect-ratio:6/5){.hero h1{font-size:clamp(17px,4.3vw,34px)}}
+@media(max-width:480px){.hero h1{font-size:clamp(15px,4.25vw,20px)}}
 
-      <img
-        class="landing__logo"
-        src="assets/hnch-wordmark-white.svg"
-        width="888"
-        height="181"
-        alt="HNCH"
-        data-node-id="1:20735"
-      />
+#ascii-flow{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block;mix-blend-mode:multiply}
+.hero{animation:fade .42s 1.48s forwards}.logo{animation:fade .40s 1.78s forwards}.art img,.art canvas{transition:opacity .78s cubic-bezier(.25,.65,.3,1)}
+@media(prefers-reduced-motion:reduce){.logo,.hero{animation:none;opacity:1}#ascii-flow{opacity:.65}.art img,.art canvas{transition:none}}
+#picture-magnet{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block;mix-blend-mode:multiply}.art canvas{visibility:hidden}
 
-      <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title" data-node-id="1:20734">
-          <span>never miss out</span>
-          <span>on what matters.</span>
-        </h1>
+/* A measured, overlapping entrance: a quiet editorial reveal, then an active field. */
+.art{animation:art-reveal var(--duration,.88s) cubic-bezier(.19,.76,.28,1) var(--delay) both;--dx:0px;--dy:10px;--turn:0deg}
+.crowd{--delay:.10s;--duration:.90s;--dx:-9px;--dy:8px;--turn:-.25deg}
+.sketch-top{--delay:.39s;--duration:1.05s;--dx:12px;--dy:-5px;--turn:.25deg}
+.sketch-bottom{--delay:.68s;--duration:.88s;--dx:-7px;--dy:10px}
+.newspaper{--delay:1.00s;--duration:.75s;--dx:-4px;--dy:13px;--turn:-.6deg}
+.portrait{--delay:1.22s;--duration:.87s;--dx:9px;--dy:9px;--turn:.35deg}
+@keyframes art-reveal{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.985);filter:blur(2px)}42%{opacity:.72;filter:blur(.4px)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1);filter:blur(0)}}
+.hero{opacity:1;animation:none}
+.hero h1{animation:hero-reveal .76s cubic-bezier(.22,.72,.22,1) 1.91s both}
+.waitlist{animation:hero-reveal .74s cubic-bezier(.22,.72,.22,1) 2.13s both}
+@keyframes hero-reveal{0%{opacity:0;transform:translateY(10px);filter:blur(2px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.logo{animation:fade .75s cubic-bezier(.25,.65,.3,1) 2.52s both}
+@media(prefers-reduced-motion:reduce){.art,.hero h1,.waitlist,.logo{animation:none;opacity:1;transform:none;filter:none}.logo{transform:translateX(-50%)}}
 
-        <a
-          class="download-button"
-          href="https://apps.apple.com/app/apple-store/id6764042802?pt=129186659&amp;ct=website-igotahunch&amp;mt=8"
-          data-app-store
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Download HNCH for iOS on the App Store"
-          data-node-id="1:20738"
-        >
-          <img
-            src="assets/apple-icon.svg"
-            width="24"
-            height="24"
-            alt=""
-            aria-hidden="true"
-            data-node-id="1:20740"
-          />
-          <span data-node-id="1:20742">Download for iOS</span>
-        </a>
-      </section>
-    </main>
+/* HNCH access actions and modal */
+.waitlist.access-actions{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;padding:0;height:auto;min-height:0;gap:13px;box-shadow:none}
+.waitlist .early-access{width:min(100%,260px);min-height:54px;font-size:16px;font-weight:600;padding:14px 30px;letter-spacing:-.025em;background:#080808;color:#fff;box-shadow:0 3px 10px #0000000d}
+.waitlist .invite-link{padding:3px 5px;background:transparent;color:#454545;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#888;white-space:nowrap;min-height:30px}
+.waitlist .invite-link:hover{color:#080808;background:transparent;text-decoration-color:#080808}
+.access-dialog{position:fixed;inset:0;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:36px 30px 30px;border:1px solid #dedcd7;border-radius:22px;background:#fcfbf9;color:#080808;font-family:inherit;box-shadow:0 20px 90px #17151122;outline:none}
+.access-dialog::backdrop{background:#17161442;backdrop-filter:blur(5px)}
+.access-dialog[open]{animation:dialog-in .30s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dialog-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:absolute;top:15px;right:15px;width:32px;height:32px;display:grid;place-items:center;background:none;color:#757575;border:0;border-radius:50%;cursor:pointer}
+.modal-close:hover{background:#efeeeb;color:#080808}
+.dialog-heading{text-align:center;margin:3px 0 28px}
+.dialog-heading h2{font-size:26px;letter-spacing:-.045em;font-weight:700;line-height:1.25;margin:0 0 10px}
+.dialog-heading p{font-size:14px;color:#737373;line-height:1.5;margin:0}
+.modal-input{display:block;width:100%;height:54px;border:1px solid transparent;border-radius:12px;background:#efeeeb;padding:0 16px;font:inherit;font-size:15px;color:#080808;outline:none;transition:border-color .2s,background .2s}
+.modal-input::placeholder{color:#92918e}.modal-input:focus{border-color:#999;background:#f3f2ef}
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:13px;line-height:1.55;color:#666;margin:20px 0 23px;cursor:pointer}
+.consent input{appearance:none;flex:0 0 18px;width:18px;height:18px;border:1px solid #a9a7a3;border-radius:5px;background:transparent;margin:1px 0 0;cursor:pointer;display:grid;place-items:center}
+.consent input:checked{background:#080808;border-color:#080808}.consent input:checked:after{content:'';width:8px;height:4px;border-left:1.5px solid white;border-bottom:1.5px solid white;transform:rotate(-45deg) translateY(-1px)}
+.modal-submit{border:0;border-radius:12px;background:#080808;color:white;font:inherit;font-size:15px;font-weight:600;min-height:52px;width:100%;cursor:pointer;transition:background .2s,transform .2s}
+.modal-submit:hover{background:#333}.modal-submit:active{transform:scale(.99)}
+#invite-fields:not([hidden]){margin-bottom:20px}.modal-status{font-size:12px;line-height:1.5;color:#666;text-align:center;margin:12px 0 0}
+.access-dialog button:focus-visible,.access-actions button:focus-visible,.consent input:focus-visible{outline:2px solid #777;outline-offset:3px}
+@media(max-width:480px){.access-dialog{padding:35px 22px 24px}.dialog-heading h2{font-size:24px}.waitlist .early-access{width:min(100%,240px)}}
+@media(prefers-reduced-motion:reduce){.access-dialog[open]{animation:none}}
 
+/* Frosted glass access dialog: translucency affects surfaces, not text. */
+.access-dialog{background:rgba(249,248,245,.72);-webkit-backdrop-filter:blur(22px) saturate(.85);backdrop-filter:blur(22px) saturate(.85);border:1px solid rgba(255,255,255,.72);box-shadow:0 18px 65px rgba(20,18,15,.14),inset 0 1px 0 rgba(255,255,255,.55)}
+.access-dialog::backdrop{background:rgba(24,23,21,.14);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal-input{background:rgba(255,255,255,.43);border:1px solid rgba(35,32,27,.09)}
+.modal-input:focus{background:rgba(255,255,255,.65);border-color:#999}
+.modal-close:hover{background:rgba(255,255,255,.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.access-dialog{background:rgba(249,248,245,.95)}}
+</style></head><body><main class="stage" aria-label="HNCH waitlist"><button class="art crowd" type="button" aria-label="Walking pedestrians — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/crowd.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-top" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-top.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-bottom" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-bottom.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art newspaper" type="button" aria-label="Wall Street newspaper — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/newspaper.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art portrait" type="button" aria-label="Banknote engraving — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/portrait.webp" alt=""><canvas aria-hidden="true"></canvas></button><canvas id="picture-magnet" aria-hidden="true"></canvas><canvas id="ascii-flow" aria-hidden="true"></canvas><div class="logo"><img src="assets/frosted-access/wordmark.png" alt="HNCH"></div><section class="hero"><h1 aria-label="Turn your hunches into trades."><span class="headline-prefix">Turn your </span><span class="word-current" aria-hidden="true">hunches</span><span class="headline-suffix"> into trades.</span></h1><div class="waitlist access-actions"><button class="early-access" id="early-access" type="button">Get early access</button><button class="invite-link" id="invite-link" type="button" hidden>I have an invite code</button></div></section>
+</main>
     <footer class="site-footer">
       <div class="site-footer__inner">
       <a class="site-footer__brand" href="/" aria-label="HNCH home">
@@ -98,7 +83,6 @@
           <h2>Company</h2>
           <a href="/terms-of-service/">Terms of Service</a>
           <a href="/privacy/">Privacy Policy</a>
-          <a href="https://www.linkedin.com/company/pingaiapp/jobs" target="_blank" rel="noopener noreferrer">Careers</a>
         </section>
 
         <section class="footer-group">
@@ -120,6 +104,152 @@
       <p class="site-footer__copyright">© 2026 by Cerebral Labs, Inc.</p>
       </div>
     </footer>
-    <div class="browser-top-edge" aria-hidden="true"></div>
-  </body>
-</html>
+<dialog id="access-dialog" aria-labelledby="access-title" class="access-dialog"><button type="button" class="modal-close" aria-label="Close dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="dialog-heading"><h2 id="access-title">Join the waitlist</h2><p id="access-description">Enter your email to claim your spot.</p></div><form id="access-form"><div id="email-fields"><label class="sr" for="email">Email address</label><input class="modal-input" id="email" type="email" required placeholder="you@email.com" autocomplete="email"><label class="consent"><input id="updates" type="checkbox"><span>Send waitlist updates and launch access to my email.</span></label></div><div id="invite-fields" hidden><label class="sr" for="invite-code">Invite code</label><input class="modal-input" id="invite-code" type="text" placeholder="Enter invite code" autocomplete="off" autocapitalize="characters" disabled required></div><button class="modal-submit" type="submit">Send code</button><p class="modal-status" role="status" hidden></p></form></dialog><script>
+const imageFields=new Map();
+function draw(art){
+ const img=art.querySelector('img');if(!img.complete||!img.naturalWidth)return;
+ const w=art.clientWidth,h=art.clientHeight;if(!w||!h)return;
+ const size=Math.max(5.5,Math.min(8.2,w/62)),cols=Math.max(1,Math.round(w/(size*.61))),rows=Math.max(1,Math.round(h/(size*.92)));
+ const previous=imageFields.get(art);if(previous&&previous.w===w&&previous.h===h)return;
+ const sample=document.createElement('canvas');sample.width=cols;sample.height=rows;
+ const sc=sample.getContext('2d',{willReadFrequently:true});sc.drawImage(img,0,0,cols,rows);
+ const pixels=sc.getImageData(0,0,cols,rows).data, sx=w/cols,sy=h/rows, glyphs=[];
+ const sketch=art.classList.contains('sketch-top')||art.classList.contains('sketch-bottom');
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+ const i=(y*cols+x)*4,L=(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255;let darkness=1-L;
+ if(sketch)darkness=Math.max(0,(darkness-.085)*2.2);if(art.classList.contains('crowd'))darkness=Math.max(0,(darkness-.13)/.87);if(darkness<.095)continue;
+ const hash=(x*73+y*151+x*y*11)%17;const char=hash<12?'$':hash<14?'*':hash<16?'&':'%';
+ glyphs.push({x:(x+.5)*sx,y:(y+.5)*sy,ox:0,oy:0,vx:0,vy:0,char,alpha:Math.min(.96,.13+darkness*.95)});
+ }
+ imageFields.set(art,{w,h,size,glyphs});
+}
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const arts=[...document.querySelectorAll('.art')];
+// Start image morphs only once the hero and final logo have fully appeared.
+let introComplete=reduced.matches;
+const hero=document.querySelector('.hero'),logo=document.querySelector('.logo');
+const introReady=new Promise(resolve=>{if(introComplete){resolve();return;}logo.addEventListener('animationend',e=>{if(e.target===logo&&e.animationName==='fade'){introComplete=true;resolve();}});reduced.addEventListener('change',e=>{if(e.matches){introComplete=true;resolve();}});});
+arts.forEach((art,index)=>{const img=art.querySelector('img');let hovered=false,manual=false,automatic=false,linger=false,lingerTimer;const sync=()=>{const active=introComplete&&(hovered||manual||automatic||linger);if(active&&!art.classList.contains('active'))draw(art);art.classList.toggle('active',active);art.setAttribute('aria-pressed',String(active))};art.addEventListener('pointerenter',e=>{if(introComplete&&e.pointerType==='mouse'){clearTimeout(lingerTimer);linger=false;hovered=true;sync()}});art.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;sync()}});art.addEventListener('click',e=>{if(introComplete&&(!fine.matches||e.detail===0)){manual=!manual;sync()}});art.addEventListener('blur',()=>{manual=false;sync()});if(!img.complete)img.addEventListener('load',()=>draw(art));new ResizeObserver(()=>draw(art)).observe(art);
+function cycle(){if(!reduced.matches&&!document.hidden){automatic=true;sync();setTimeout(()=>{automatic=false;sync()},2400+index*160)}setTimeout(cycle,7600+index*410)}introReady.then(()=>{hovered=fine.matches&&art.matches(':hover');sync();setTimeout(cycle,350+index*650);});
+});
+// Picture glyphs use attraction, not the independent background field's repulsion.
+(()=>{
+ const canvas=document.querySelector('#picture-magnet'),stage=document.querySelector('.stage'),ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1,last=0;const pointer={x:0,y:0,inside:false};
+ function resize(){w=stage.clientWidth;h=stage.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+ stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;pointer.inside=true});
+ const leave=()=>{pointer.inside=false};stage.addEventListener('pointerleave',leave);window.addEventListener('blur',leave);
+ new ResizeObserver(resize).observe(stage);resize();
+ function render(now){requestAnimationFrame(render);if(document.hidden||now-last<22)return;last=now;ctx.clearRect(0,0,w,h);if(!introComplete)return;
+ const bounds=stage.getBoundingClientRect(),stop=reduced.matches;const radius=Math.max(48,Math.min(88,w*.065));
+ for(const art of arts){const f=imageFields.get(art);if(!f)continue;const active=art.classList.contains('active'),opacity=Number(getComputedStyle(art.querySelector('canvas')).opacity);const r=art.getBoundingClientRect(),x0=r.left-bounds.left,y0=r.top-bounds.top;
+ const over=pointer.inside&&pointer.x>=x0&&pointer.x<=x0+r.width&&pointer.y>=y0&&pointer.y<=y0+r.height;
+ if(!active&&opacity<.005){for(const p of f.glyphs){p.ox=p.oy=p.vx=p.vy=0}continue;}
+ ctx.save();ctx.beginPath();ctx.rect(x0,y0,r.width,r.height);ctx.clip();
+ ctx.font=`${f.size}px ui-monospace, Menlo, Consolas, monospace`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#0c0c0c';
+ // A local elastic magnetic field: no capture, no cursor halo, no detached glyphs.
+ for(const p of f.glyphs){const x=x0+p.x,y=y0+p.y;const dx=pointer.x-x,dy=pointer.y-y,dist=Math.hypot(dx,dy);let tx=0,ty=0;
+ if(!stop&&active&&over&&dist<radius){const pull=.48*(1-dist/radius)**2;tx=dx*pull;ty=dy*pull;}
+ if(stop){p.ox=p.oy=p.vx=p.vy=0;}else{p.vx=(p.vx+(tx-p.ox)*.13)*.73;p.vy=(p.vy+(ty-p.oy)*.13)*.73;p.ox+=p.vx;p.oy+=p.vy;}
+ ctx.globalAlpha=opacity*p.alpha;ctx.fillText(p.char,x+p.ox,y+p.oy);
+ }ctx.restore();
+ }ctx.globalAlpha=1;
+ }requestAnimationFrame(render);
+})();
+const accessDialog=document.getElementById('access-dialog'),accessForm=document.getElementById('access-form'),emailFields=document.getElementById('email-fields'),inviteFields=document.getElementById('invite-fields'),emailInput=document.getElementById('email'),inviteInput=document.getElementById('invite-code'),modalStatus=accessForm.querySelector('.modal-status');let accessMode='email',lastTrigger=null;
+function openAccess(mode,trigger){accessMode=mode;lastTrigger=trigger;const isInvite=mode==='invite';emailFields.hidden=isInvite;inviteFields.hidden=!isInvite;emailInput.disabled=isInvite;document.getElementById('updates').disabled=isInvite;inviteInput.disabled=!isInvite;document.getElementById('access-title').textContent=isInvite?'Enter your invite code':'Join the waitlist';document.getElementById('access-description').textContent=isInvite?'Have an invite? Enter your code to get early access.':'Enter your email to claim your spot.';accessForm.querySelector('.modal-submit').textContent=isInvite?'Continue':'Send code';modalStatus.hidden=true;accessDialog.showModal();accessDialog.querySelector('.modal-close').focus({preventScroll:true});}
+document.getElementById('early-access').addEventListener('click',e=>openAccess('email',e.currentTarget));document.getElementById('invite-link').addEventListener('click',e=>openAccess('invite',e.currentTarget));accessDialog.querySelector('.modal-close').addEventListener('click',()=>accessDialog.close());accessDialog.addEventListener('close',()=>lastTrigger?.focus({preventScroll:true}));accessDialog.addEventListener('click',e=>{if(e.target===accessDialog){const r=accessDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)accessDialog.close();}});accessForm.addEventListener('submit',e=>{e.preventDefault();modalStatus.textContent=accessMode==='email'?'Preview only — no verification code was sent.':'Preview only — invite code verification is not connected.';modalStatus.hidden=false;});accessForm.addEventListener('input',()=>modalStatus.hidden=true);
+
+// Decode the changing word, or the whole line when switching to a different phrase.
+const headlines = [
+  'hunches', 'ideas', 'Invest in your ideas', 'theories', 'predictions', 'convictions'
+];
+const headline = document.querySelector('.hero h1');
+const currentWord = headline.querySelector('.word-current');
+const prefix = headline.querySelector('.headline-prefix');
+const suffix = headline.querySelector('.headline-suffix');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const symbols = '$$$$$$$$*&%';
+let headlineIndex = 0;
+
+function nextHeadline() {
+  if (motion.matches || document.hidden) {
+    setTimeout(nextHeadline, 2700);
+    return;
+  }
+
+  headlineIndex = (headlineIndex + 1) % headlines.length;
+  const next = headlines[headlineIndex];
+  const isFullPhrase = next === 'Invest in your ideas';
+  const fullText = isFullPhrase ? next : `Turn your ${next} into trades.`;
+  const decodeFullPhrase = isFullPhrase || prefix.hidden;
+  const from = decodeFullPhrase && !prefix.hidden
+    ? prefix.textContent + currentWord.textContent + suffix.textContent
+    : currentWord.textContent;
+  const to = decodeFullPhrase ? fullText : next;
+  const started = performance.now();
+  prefix.hidden = suffix.hidden = decodeFullPhrase;
+  currentWord.classList.add('decoding');
+
+  function decode(now) {
+    const progress = Math.min(1, (now - started) / 490);
+    if (progress < 1) {
+      const length = Math.round(from.length + (to.length - from.length) * Math.min(1, progress / .65));
+      const revealed = Math.floor(Math.max(0, (progress - .27) / .73) * to.length);
+      currentWord.textContent = Array.from({ length }, (_, index) =>
+        index < revealed ? to[index] : symbols[Math.floor(Math.random() * symbols.length)]
+      ).join('');
+      setTimeout(() => requestAnimationFrame(decode), 45);
+      return;
+    }
+
+    prefix.hidden = suffix.hidden = isFullPhrase;
+    currentWord.textContent = next;
+    currentWord.classList.remove('decoding');
+    headline.setAttribute('aria-label', fullText);
+    setTimeout(nextHeadline, 2500);
+  }
+
+  requestAnimationFrame(decode);
+}
+
+introReady.then(() => setTimeout(nextHeadline, 2500));
+
+// An independent typographic current, layered above the collage and below the hero.
+(()=>{
+ const canvas=document.querySelector('#ascii-flow'),stage=document.querySelector('.stage'),ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1,particles=[],pointer={x:-1e4,y:-1e4},start=performance.now(),last=0,seed=64;
+ const chars='$$$$$$$$$$$$$**&&%%';
+ const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const curves=[
+ // [start, handle, handle, end, width, density, delay]; tributaries join a diagonal current.
+ [[-.08,.91],[.17,.85],[.27,.57],[.46,.51],.045,.93,0],
+ [[-.05,.69],[.15,.79],[.29,.46],[.46,.51],.031,.84,.05],
+ [[.06,1.04],[.21,.93],[.29,.67],[.46,.51],.039,.85,.12],
+ [[.27,1.04],[.35,.83],[.38,.69],[.46,.51],.027,.78,.20],
+ [[-.08,.43],[.17,.52],[.25,.64],[.46,.51],.028,.76,.05],
+ [[.46,.51],[.63,.43],[.60,.34],[.78,.24],.053,.94,.33],
+ [[.46,.51],[.59,.57],[.69,.30],[.78,.24],.035,.82,.34],
+ [[.34,.77],[.57,.74],[.62,.41],[.78,.24],.030,.74,.23],
+ [[.78,.24],[.88,.18],[.94,.11],[1.08,-.06],.045,.9,.68],
+ [[.78,.24],[.91,.29],[.96,.17],[1.06,.19],.027,.72,.68],
+ [[.78,.24],[.75,.15],[.85,.06],[.89,-.08],.025,.72,.70],
+ [[.46,.51],[.61,.62],[.78,.71],[1.06,.46],.023,.45,.40],
+ [[.26,.67],[.15,.58],[.16,.49],[.03,.52],.019,.48,.05],
+ [[.56,.45],[.58,.29],[.48,.17],[.57,.06],.022,.55,.46],
+ [[.67,.33],[.82,.37],[.88,.52],[1.03,.44],.018,.53,.55],
+ [[.18,.79],[.08,.92],[.04,.96],[-.06,1.03],.026,.49,.04],
+ [[.55,.55],[.57,.67],[.62,.78],[.58,.89],.017,.38,.42],
+ [[.31,.62],[.24,.48],[.35,.37],[.28,.22],.018,.43,.17]
+ ];
+ function bez(p,t){const u=1-t;return [u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]]}
+ function build(){w=stage.clientWidth;h=stage.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);seed=64;particles=[];const grid=w<600?4.7:5.5,gy=grid*1.28,scale=Math.min(w,h),cells=new Map();
+ for(const p of curves){const points=100;for(let j=0;j<=points;j++){const t=j/points,[x,y]=bez(p,t),[nx,ny]=bez(p,Math.min(1,t+.006));let dx=(nx-x)*w,dy=(ny-y)*h,len=Math.hypot(dx,dy)||1;let tx=-dy/len,ty=dx/len;let breadth=p[4]*scale*(.32+.68*Math.sin(Math.PI*t)**.5)*(1+.26*Math.sin(t*24+p[6]*12));for(let k=-breadth*2.0;k<=breadth*2.0;k+=grid*.72){let f=Math.abs(k)/(breadth||1),strength=Math.exp(-f*f*1.1);if(rand()>strength*p[5]*.86)continue;let xx=Math.round((x*w+tx*k)/grid),yy=Math.round((y*h+ty*k)/gy),px=xx*grid,py=yy*gy;if(px<0||px>w||py<0||py>h)continue;let key=xx+','+yy;let alpha=(.07+.30*strength)*p[5]*(.5+rand()*.5);let when=(p[6]+t*(p[6]<.30?.37:.30))*1250+rand()*150;let old=cells.get(key);if(!old||old.alpha<alpha)cells.set(key,{x:px,y:py,ox:0,oy:0,vx:0,vy:0,alpha,when,char:chars[Math.floor(rand()*chars.length)],phase:rand()*6.28});}}}
+ particles=[...cells.values()];ctx.font=`${grid*1.48}px ui-monospace, Menlo, Consolas, monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
+ }
+ const smooth=t=>t*t*(3-2*t);
+ function render(now){requestAnimationFrame(render);if(now-last<24||document.hidden)return;last=now;ctx.clearRect(0,0,w,h);let elapsed=now-start-470;const stop=reduced.matches;const radius=Math.max(76,Math.min(132,w*.09));for(const p of particles){let reveal=stop?1:Math.max(0,Math.min(1,(elapsed-p.when)/480));if(!reveal)continue;let dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy),force=!stop&&dist<radius?(1-dist/radius)**2*57:0;let tx=dist>0?dx/dist*force:0,ty=dist>0?dy/dist*force:0;p.vx=(p.vx+(tx-p.ox)*.075)*.75;p.vy=(p.vy+(ty-p.oy)*.075)*.75;p.ox+=p.vx;p.oy+=p.vy;let shimmer=stop?1:.91+.09*Math.sin(now*.0011+p.phase);ctx.globalAlpha=p.alpha*smooth(reveal)*shimmer;ctx.fillStyle='#484744';const drift=stop?0:(1-smooth(reveal))*9;ctx.fillText(p.char,p.x+p.ox-drift,p.y+p.oy+drift*.62);}ctx.globalAlpha=1;}
+ stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top});stage.addEventListener('pointerleave',()=>{pointer.x=pointer.y=-1e4});window.addEventListener('blur',()=>{pointer.x=pointer.y=-1e4});new ResizeObserver(build).observe(stage);build();requestAnimationFrame(render);
+})();
+</script></body></html>
