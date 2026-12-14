@@ -55,12 +55,7 @@
 .modal-submit{border:0;border-radius:12px;background:#080808;color:white;font:inherit;font-size:15px;font-weight:600;min-height:52px;width:100%;cursor:pointer;transition:background .2s,transform .2s}
 .modal-submit:hover{background:#333}.modal-submit:active{transform:scale(.99)}
 .access-dialog [hidden]{display:none}
-.access-providers,.access-form{display:grid;gap:10px}
-.access-providers .modal-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff9;color:#080808;border:1px solid #23201b1a}
-.access-providers .modal-submit:hover{background:#fff}
-.provider-icon{display:block;flex:none;width:20px;height:20px;object-fit:contain}
-.provider-icon--apple{filter:brightness(0)}
-.access-divider{margin:16px 0;text-align:center;font-size:13px;color:#555}
+.access-form{display:grid;gap:10px}
 .access-back{justify-self:center;background:none;border:0;padding:9px;color:#454545;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .modal-submit:disabled,.access-back:disabled{cursor:wait;opacity:.6}
 .access-dialog:not([aria-busy="true"]) :is(#access-send-code,#access-save-username):disabled{background:#d9d8d5;color:#555453;cursor:not-allowed;opacity:1}
@@ -131,27 +126,14 @@
   </button>
   <div class="dialog-heading">
     <h2 id="access-title">Get early access</h2>
-    <p id="access-description">Choose how you’d like to sign in.</p>
+    <p id="access-description">Enter your email to get a sign-in code.</p>
   </div>
-  <div id="access-methods">
-    <div class="access-providers">
-      <button class="modal-submit" type="button" data-provider="google">
-        <img class="provider-icon" src="assets/sign-in-google.png" width="20" height="20" alt="">
-        Continue with Google
-      </button>
-      <button class="modal-submit" type="button" data-provider="apple">
-        <img class="provider-icon provider-icon--apple" src="assets/sign-in-apple.png" width="20" height="20" alt="">
-        Continue with Apple
-      </button>
-    </div>
-    <p class="access-divider">or continue with email</p>
-    <form id="access-email-form" class="access-form">
-      <label class="sr" for="access-email">Email address</label>
-      <input class="modal-input" id="access-email" type="email" required pattern=".+@.+\..+" placeholder="you@email.com" autocomplete="email">
-      <p class="field-error" id="access-email-error" hidden>Enter a valid email address.</p>
-      <button class="modal-submit" id="access-send-code" type="submit" disabled>Send code</button>
-    </form>
-  </div>
+  <form id="access-email-form" class="access-form">
+    <label class="sr" for="access-email">Email address</label>
+    <input class="modal-input" id="access-email" type="email" required pattern=".+@.+\..+" placeholder="you@email.com" autocomplete="email">
+    <p class="field-error" id="access-email-error" hidden>Enter a valid email address.</p>
+    <button class="modal-submit" id="access-send-code" type="submit" disabled>Send code</button>
+  </form>
   <form id="access-code-form" class="access-form" hidden>
     <label class="sr" for="access-code">Verification code</label>
     <input class="modal-input" id="access-code" type="text" inputmode="numeric" pattern="[0-9]+" required placeholder="Verification code" autocomplete="one-time-code">
