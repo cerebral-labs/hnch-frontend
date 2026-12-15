@@ -2,8 +2,10 @@
   const AUTH_URL = 'https://iwrfzlegtiitujwbkpwq.supabase.co';
   const AUTH_PUBLIC_KEY = 'sb_publishable_gs5bTVZas1rcQ8EBU9OnPg_qWNnZ_vG';
   const API_URL = 'https://api.helloping.ai';
-  // Google returns straight to this site rather than through Supabase, so its
-  // screen names igotahunch.com; Supabase then checks Google's signed token.
+  // Google and Apple answer this site directly rather than through Supabase, so
+  // their screens name HNCH; Supabase then checks the token they signed.
+  const APPLE_CLIENT_ID = 'com.blitzo.ping.ai.web';
+  const APPLE_SCRIPT = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
   const GOOGLE_CLIENT_ID = '595451813364-58j8qij747rndq3ibrhp2e961f4eih4s.apps.googleusercontent.com';
   const GOOGLE_STORAGE = 'hnch-google-sign-in';
   const AUTH_STORAGE = 'hnch-early-access-auth';
@@ -225,6 +227,7 @@
   }
 
   trigger.addEventListener('click', () => {
+    prepareApple();
     if (retry.hidden && codeForm.hidden && usernameForm.hidden) {
       showMethods();
     }
@@ -259,21 +262,67 @@
     return Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, '0')).join('');
   }
 
+  async function sha256(text) {
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function enrollWithToken(provider, token, nonce) {
+    screen('Signing in…', '', null);
+    await run(async () => {
+      const { data, error } = await authClient().signInWithIdToken({ provider, token, nonce });
+      if (error) throw error;
+      await finishEnrollment(data.session);
+    }, '');
+    if (homepageStatus.hidden && retry.hidden && usernameForm.hidden) {
+      showMethods();
+      message('Couldn’t finish sign-in. Try again or continue with email.');
+    }
+  }
+
   dialog.querySelector('[data-provider="google"]').addEventListener('click', () => {
     run(async () => {
       const attempt = { state: randomHex(), nonce: randomHex() };
       window.sessionStorage.setItem(GOOGLE_STORAGE, JSON.stringify(attempt));
-      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(attempt.nonce));
       window.location.assign(`https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
         client_id: GOOGLE_CLIENT_ID,
         redirect_uri: `${window.location.origin}/`,
         response_type: 'id_token',
         scope: 'openid email profile',
         state: attempt.state,
-        nonce: Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join(''),
+        nonce: await sha256(attempt.nonce),
         prompt: 'select_account',
       })}`);
     }, 'Couldn’t start sign-in. Try again or continue with email.');
+  });
+
+  // Browsers only let the click itself open Apple's window, so its script is
+  // loaded as soon as the dialog opens.
+  let appleNonce;
+  async function prepareApple() {
+    appleNonce ??= randomHex();
+    const nonce = await sha256(appleNonce);
+    if (!window.AppleID) {
+      const script = document.createElement('script');
+      script.src = APPLE_SCRIPT;
+      document.head.append(script);
+      await new Promise(resolve => { script.onload = script.onerror = resolve; });
+    }
+    window.AppleID?.auth.init({
+      clientId: APPLE_CLIENT_ID,
+      redirectURI: `${window.location.origin}/`,
+      scope: 'email',
+      nonce,
+      usePopup: true,
+    });
+  }
+
+  dialog.querySelector('[data-provider="apple"]').addEventListener('click', async () => {
+    let token;
+    await run(async () => {
+      token = (await window.AppleID.auth.signIn()).authorization.id_token;
+    }, 'Sign-in wasn’t completed. Try again or continue with email.');
+    if (token) await enrollWithToken('apple', token, appleNonce);
   });
 
   async function sendCode(address) {
@@ -436,18 +485,10 @@
 
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
     const attempt = googleAttempt();
+    prepareApple();
     showDialog();
     if (token && attempt && attempt.state === answer.get('state')) {
-      screen('Signing in…', '', null);
-      await run(async () => {
-        const { data, error } = await authClient().signInWithIdToken({ provider: 'google', token, nonce: attempt.nonce });
-        if (error) throw error;
-        await finishEnrollment(data.session);
-      }, '');
-      if (homepageStatus.hidden && retry.hidden && usernameForm.hidden) {
-        showMethods();
-        message('Couldn’t finish sign-in. Try again or continue with email.');
-      }
+      await enrollWithToken('google', token, attempt.nonce);
     } else {
       message('Sign-in wasn’t completed. Try again or continue with email.');
     }
