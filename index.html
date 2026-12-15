@@ -55,7 +55,11 @@
 .modal-submit{border:0;border-radius:12px;background:#080808;color:white;font:inherit;font-size:15px;font-weight:600;min-height:52px;width:100%;cursor:pointer;transition:background .2s,transform .2s}
 .modal-submit:hover{background:#333}.modal-submit:active{transform:scale(.99)}
 .access-dialog [hidden]{display:none}
-.access-form{display:grid;gap:10px}
+.access-providers,.access-form{display:grid;gap:10px}
+.access-providers .modal-submit{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff9;color:#080808;border:1px solid #23201b1a}
+.access-providers .modal-submit:hover{background:#fff}
+.provider-icon{display:block;flex:none;width:20px;height:20px;object-fit:contain}
+.access-divider{margin:16px 0;text-align:center;font-size:13px;color:#555}
 .access-back{justify-self:center;background:none;border:0;padding:9px;color:#454545;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .modal-submit:disabled,.access-back:disabled{cursor:wait;opacity:.6}
 .access-dialog:not([aria-busy="true"]) :is(#access-send-code,#access-save-username):disabled{background:#d9d8d5;color:#555453;cursor:not-allowed;opacity:1}
@@ -73,7 +77,7 @@
 .modal-input[aria-invalid="true"]{border-color:#a7212c}
 .modal-close:hover{background:rgba(255,255,255,.45)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.access-dialog{background:rgba(249,248,245,.95)}}
-</style></head><body><main class="stage" aria-label="HNCH waitlist"><button class="art crowd" type="button" aria-label="Walking pedestrians — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/crowd.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-top" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-top.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-bottom" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-bottom.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art newspaper" type="button" aria-label="Wall Street newspaper — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/newspaper.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art portrait" type="button" aria-label="Banknote engraving — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/portrait.webp" alt=""><canvas aria-hidden="true"></canvas></button><canvas id="picture-magnet" aria-hidden="true"></canvas><canvas id="ascii-flow" aria-hidden="true"></canvas><div class="logo"><img src="assets/frosted-access/wordmark.png" alt="HNCH"></div><section class="hero"><h1 aria-label="Turn your hunches into trades."><span class="headline-prefix">Turn your </span><span class="word-current" aria-hidden="true">hunches</span><span class="headline-suffix"> into trades.</span></h1><div class="waitlist access-actions">
+</head><body><main class="stage" aria-label="HNCH waitlist"><button class="art crowd" type="button" aria-label="Walking pedestrians — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/crowd.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-top" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-top.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art sketch-bottom" type="button" aria-label="Abstract graphite drawing — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/graphite-bottom.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art newspaper" type="button" aria-label="Wall Street newspaper — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/newspaper.webp" alt=""><canvas aria-hidden="true"></canvas></button><button class="art portrait" type="button" aria-label="Banknote engraving — toggle ASCII art" aria-pressed="false"><img src="assets/frosted-access/portrait.webp" alt=""><canvas aria-hidden="true"></canvas></button><canvas id="picture-magnet" aria-hidden="true"></canvas><canvas id="ascii-flow" aria-hidden="true"></canvas><div class="logo"><img src="assets/frosted-access/wordmark.png" alt="HNCH"></div><section class="hero"><h1 aria-label="Turn your hunches into trades."><span class="headline-prefix">Turn your </span><span class="word-current" aria-hidden="true">hunches</span><span class="headline-suffix"> into trades.</span></h1><div class="waitlist access-actions">
   <button class="early-access" id="early-access" type="button" hidden>Get early access</button>
   <button class="early-access-status" id="early-access-status" type="button" aria-haspopup="dialog" hidden>
     <span id="waitlist-status-label">You’re on the waitlist</span>
@@ -126,14 +130,23 @@
   </button>
   <div class="dialog-heading">
     <h2 id="access-title">Get early access</h2>
-    <p id="access-description">Enter your email to get a sign-in code.</p>
+    <p id="access-description">Choose how you’d like to sign in.</p>
   </div>
-  <form id="access-email-form" class="access-form">
-    <label class="sr" for="access-email">Email address</label>
-    <input class="modal-input" id="access-email" type="email" required pattern=".+@.+\..+" placeholder="you@email.com" autocomplete="email">
-    <p class="field-error" id="access-email-error" hidden>Enter a valid email address.</p>
-    <button class="modal-submit" id="access-send-code" type="submit" disabled>Send code</button>
-  </form>
+  <div id="access-methods">
+    <div class="access-providers">
+      <button class="modal-submit" type="button" data-provider="google">
+        <img class="provider-icon" src="assets/sign-in-google.png" width="20" height="20" alt="">
+        Continue with Google
+      </button>
+    </div>
+    <p class="access-divider">or continue with email</p>
+    <form id="access-email-form" class="access-form">
+      <label class="sr" for="access-email">Email address</label>
+      <input class="modal-input" id="access-email" type="email" required pattern=".+@.+\..+" placeholder="you@email.com" autocomplete="email">
+      <p class="field-error" id="access-email-error" hidden>Enter a valid email address.</p>
+      <button class="modal-submit" id="access-send-code" type="submit" disabled>Send code</button>
+    </form>
+  </div>
   <form id="access-code-form" class="access-form" hidden>
     <label class="sr" for="access-code">Verification code</label>
     <input class="modal-input" id="access-code" type="text" inputmode="numeric" pattern="[0-9]+" required placeholder="Verification code" autocomplete="one-time-code">

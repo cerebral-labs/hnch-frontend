@@ -2,6 +2,7 @@
   const AUTH_URL = 'https://iwrfzlegtiitujwbkpwq.supabase.co';
   const AUTH_PUBLIC_KEY = 'sb_publishable_gs5bTVZas1rcQ8EBU9OnPg_qWNnZ_vG';
   const API_URL = 'https://api.helloping.ai';
+  const CALLBACK = 'hnch_waitlist';
   const AUTH_STORAGE = 'hnch-early-access-auth';
   const WAITLIST_STORAGE = 'hnch-early-access-confirmed-user';
   const dialog = document.getElementById('access-dialog');
@@ -11,6 +12,7 @@
   const waitlistHandle = document.getElementById('waitlist-handle');
   const title = document.getElementById('access-title');
   const description = document.getElementById('access-description');
+  const methods = document.getElementById('access-methods');
   const emailForm = document.getElementById('access-email-form');
   const emailInput = document.getElementById('access-email');
   const emailError = document.getElementById('access-email-error');
@@ -47,7 +49,7 @@
         if (event === 'SIGNED_OUT') {
           account = undefined;
           setJoined(false);
-          if (!done.hidden || !usernameForm.hidden || !retry.hidden) showEmailForm();
+          if (!done.hidden || !usernameForm.hidden || !retry.hidden) showMethods();
         }
       });
     }
@@ -87,12 +89,12 @@
     title.textContent = heading;
     description.textContent = detail;
     description.hidden = !detail;
-    for (const panel of [emailForm, codeForm, usernameForm, retry, done]) panel.hidden = panel !== visible;
+    for (const panel of [methods, codeForm, usernameForm, retry, done]) panel.hidden = panel !== visible;
     message();
   }
 
-  function showEmailForm() {
-    screen(signInTitle, signInDescription, emailForm);
+  function showMethods() {
+    screen(signInTitle, signInDescription, methods);
     updateSendCode();
   }
 
@@ -221,7 +223,7 @@
 
   trigger.addEventListener('click', () => {
     if (retry.hidden && codeForm.hidden && usernameForm.hidden) {
-      showEmailForm();
+      showMethods();
     }
     showDialog();
     if (!usernameForm.hidden) usernameInput.focus();
@@ -249,6 +251,22 @@
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
+
+  for (const button of dialog.querySelectorAll('[data-provider]')) {
+    button.addEventListener('click', () => {
+      const provider = button.dataset.provider;
+      run(async () => {
+        const redirect = new URL('/', window.location.origin);
+        redirect.searchParams.set(CALLBACK, '1');
+        const { data, error } = await authClient().signInWithOAuth({
+          provider,
+          options: { redirectTo: redirect.href, skipBrowserRedirect: true },
+        });
+        if (error || !data.url) throw new Error('Could not start sign-in');
+        window.location.assign(data.url);
+      }, 'Couldn’t start sign-in. Try again or continue with email.');
+    });
+  }
 
   async function sendCode(address) {
     const { error } = await authClient().signInWithOtp({
@@ -287,7 +305,7 @@
   });
 
   document.getElementById('access-change-email').addEventListener('click', () => {
-    showEmailForm();
+    showMethods();
     emailInput.focus();
   });
 
@@ -354,7 +372,7 @@
       if (session) {
         await finishEnrollment(session);
       } else {
-        showEmailForm();
+        showMethods();
         message('Please sign in again to join the waitlist.');
       }
     }, 'Couldn’t join the waitlist. Please try again.');
@@ -383,12 +401,41 @@
       } else if (!session || account?.id !== session.user?.id) {
         account = undefined;
         setJoined(false);
-        if (!done.hidden || !usernameForm.hidden || !retry.hidden) showEmailForm();
+        if (!done.hidden || !usernameForm.hidden || !retry.hidden) showMethods();
       }
     } catch {
       setJoined(false);
     }
   });
 
-  restoreEnrollment().finally(() => { trigger.hidden = !homepageStatus.hidden; });
+  async function initialize() {
+    const callback = new URL(window.location.href);
+    if (callback.searchParams.get(CALLBACK) !== '1') {
+      await restoreEnrollment();
+      return;
+    }
+
+    const code = callback.searchParams.get('code');
+    for (const key of [CALLBACK, 'code', 'error', 'error_code', 'error_description']) {
+      callback.searchParams.delete(key);
+    }
+    callback.hash = '';
+    window.history.replaceState(null, '', callback);
+    showDialog();
+    if (code) {
+      screen('Signing in…', '', null);
+      await run(async () => {
+        const { data, error } = await authClient().exchangeCodeForSession(code);
+        if (error) throw error;
+        await finishEnrollment(data.session);
+      }, '');
+      if (homepageStatus.hidden && retry.hidden && usernameForm.hidden) {
+        showMethods();
+        message('Couldn’t finish sign-in. Try again or continue with email.');
+      }
+    } else {
+      message('Sign-in wasn’t completed. Try again or continue with email.');
+    }
+  }
+  initialize().finally(() => { trigger.hidden = !homepageStatus.hidden; });
 })();
