@@ -2,7 +2,10 @@
   const AUTH_URL = 'https://iwrfzlegtiitujwbkpwq.supabase.co';
   const AUTH_PUBLIC_KEY = 'sb_publishable_gs5bTVZas1rcQ8EBU9OnPg_qWNnZ_vG';
   const API_URL = 'https://api.helloping.ai';
-  const CALLBACK = 'hnch_waitlist';
+  // Google returns straight to this site rather than through Supabase, so its
+  // screen names igotahunch.com; Supabase then checks Google's signed token.
+  const GOOGLE_CLIENT_ID = '595451813364-58j8qij747rndq3ibrhp2e961f4eih4s.apps.googleusercontent.com';
+  const GOOGLE_STORAGE = 'hnch-google-sign-in';
   const AUTH_STORAGE = 'hnch-early-access-auth';
   const WAITLIST_STORAGE = 'hnch-early-access-confirmed-user';
   const dialog = document.getElementById('access-dialog');
@@ -252,21 +255,26 @@
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
 
-  for (const button of dialog.querySelectorAll('[data-provider]')) {
-    button.addEventListener('click', () => {
-      const provider = button.dataset.provider;
-      run(async () => {
-        const redirect = new URL('/', window.location.origin);
-        redirect.searchParams.set(CALLBACK, '1');
-        const { data, error } = await authClient().signInWithOAuth({
-          provider,
-          options: { redirectTo: redirect.href, skipBrowserRedirect: true },
-        });
-        if (error || !data.url) throw new Error('Could not start sign-in');
-        window.location.assign(data.url);
-      }, 'Couldn’t start sign-in. Try again or continue with email.');
-    });
+  function randomHex() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, '0')).join('');
   }
+
+  dialog.querySelector('[data-provider="google"]').addEventListener('click', () => {
+    run(async () => {
+      const attempt = { state: randomHex(), nonce: randomHex() };
+      window.sessionStorage.setItem(GOOGLE_STORAGE, JSON.stringify(attempt));
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(attempt.nonce));
+      window.location.assign(`https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
+        client_id: GOOGLE_CLIENT_ID,
+        redirect_uri: `${window.location.origin}/`,
+        response_type: 'id_token',
+        scope: 'openid email profile',
+        state: attempt.state,
+        nonce: Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join(''),
+        prompt: 'select_account',
+      })}`);
+    }, 'Couldn’t start sign-in. Try again or continue with email.');
+  });
 
   async function sendCode(address) {
     const { error } = await authClient().signInWithOtp({
@@ -408,24 +416,31 @@
     }
   });
 
+  function googleAttempt() {
+    try {
+      const attempt = JSON.parse(window.sessionStorage.getItem(GOOGLE_STORAGE));
+      window.sessionStorage.removeItem(GOOGLE_STORAGE);
+      return attempt;
+    } catch {
+      return null;
+    }
+  }
+
   async function initialize() {
-    const callback = new URL(window.location.href);
-    if (callback.searchParams.get(CALLBACK) !== '1') {
+    const answer = new URLSearchParams(window.location.hash.slice(1));
+    const token = answer.get('id_token');
+    if (!token && !answer.has('error')) {
       await restoreEnrollment();
       return;
     }
 
-    const code = callback.searchParams.get('code');
-    for (const key of [CALLBACK, 'code', 'error', 'error_code', 'error_description']) {
-      callback.searchParams.delete(key);
-    }
-    callback.hash = '';
-    window.history.replaceState(null, '', callback);
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    const attempt = googleAttempt();
     showDialog();
-    if (code) {
+    if (token && attempt && attempt.state === answer.get('state')) {
       screen('Signing in…', '', null);
       await run(async () => {
-        const { data, error } = await authClient().exchangeCodeForSession(code);
+        const { data, error } = await authClient().signInWithIdToken({ provider: 'google', token, nonce: attempt.nonce });
         if (error) throw error;
         await finishEnrollment(data.session);
       }, '');
